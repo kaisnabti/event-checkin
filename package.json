@@ -1,0 +1,11 @@
+{
+  "name": "event-checkin",
+  "version": "1.0.0",
+  "description": "Offline ticket check-in for event doors, with signed QR codes",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}
