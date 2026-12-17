@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make tickets</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Make tickets</h1><a href="index.html">Door check-in</a></header>
+<main>
+  <section class="card noprint">
+    <h2>1. The event</h2>
+    <label for="name">Event name</label>
+    <input id="name" value="Friday Night">
+    <div class="row">
+      <div><label for="capacity">Capacity (0 = no limit)</label><input id="capacity" type="number" min="0" value="0" inputmode="numeric"></div>
+      <div><label for="secret">Secret key</label><input id="secret" autocomplete="off"></div>
+    </div>
+    <p class="muted">The key is what makes tickets impossible to fake. It is created on this device and only saved inside the event file, so keep that file private.</p>
+    <h2>2. The guest list</h2>
+    <label for="list">One guest per line: name, email, type</label>
+    <textarea id="list" rows="7">name,email,type
+Amira Haddad,amira@example.com,VIP
+Ben Cole,ben@example.com,General</textarea>
+    <label for="csv">Or open a CSV file with those columns</label>
+    <input id="csv" type="file" accept=".csv,text/csv">
+    <p><button id="make">Make tickets</button></p>
+    <p id="error" class="muted" role="alert"></p>
+  </section>
+
+  <section id="out" hidden>
+    <div class="card noprint">
+      <h2>3. Hand them out</h2>
+      <div class="row">
+        <button id="eventFile">Download event file for the door</button>
+        <button id="codes" class="plain">Download codes (CSV)</button>
+        <button id="print" class="plain">Print tickets</button>
+      </div>
+      <p class="muted" id="summary"></p>
+    </div>
+    <div id="tickets" class="tickets"></div>
+  </section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/tickets-page.js"></script>
+</body>
+</html>
