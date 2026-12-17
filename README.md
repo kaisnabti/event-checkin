@@ -28,7 +28,9 @@ I worked as a steward at New Year's Eve in London, concerts and football matches
 
 ## Try it
 
-Open `index.html` through any web server and press **Try it with a demo event**:
+**Live demo:** https://kaisnabti.github.io/event-checkin/ (press **Try it with a demo event**)
+
+Or run it yourself through any web server:
 
 ```bash
 python -m http.server 8000
