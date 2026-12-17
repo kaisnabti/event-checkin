@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Door check-in</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="eventName">Door check-in</h1><a href="tickets.html">Make tickets</a></header>
+<main>
+  <section id="setup" class="card">
+    <h2>Load an event</h2>
+    <p class="muted">Open the event file made on the tickets page. Everything stays on this device and works without internet.</p>
+    <label for="eventFile">Event file (.json)</label>
+    <input id="eventFile" type="file" accept=".json,application/json">
+    <p id="setupError" class="muted" role="alert"></p>
+    <p><button id="demo" class="plain">Try it with a demo event</button></p>
+  </section>
+
+  <section id="door" hidden>
+    <div class="count">
+      <div><b id="inside">0</b><span>inside</span></div>
+      <div><b id="left">-</b><span>places left</span></div>
+      <div><b id="expected">0</b><span>on the list</span></div>
+    </div>
+    <div id="result" role="status" aria-live="assertive" style="margin-top:14px">
+      <div class="t">Ready</div><div class="d">Scan a ticket or type its code</div>
+    </div>
+
+    <div class="card">
+      <video id="video" playsinline muted hidden></video>
+      <p id="cameraError" class="muted" role="alert"></p>
+      <div class="row">
+        <button id="camera">Start camera</button>
+      </div>
+      <form id="manual">
+        <label for="code">Or type the code under the QR</label>
+        <div class="row"><input id="code" autocomplete="off" autocapitalize="characters" placeholder="DOOR1.K7Q2M4.…"><button class="plain">Check</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Lost ticket? Search by name</h2>
+      <label for="search">Guest name</label>
+      <input id="search" type="search" autocomplete="off">
+      <ul id="matches" class="plainlist"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Last scans</h2>
+      <ul id="log" class="plainlist"><li class="muted">Nothing yet.</li></ul>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="export" class="plain">Download attendance</button>
+        <button id="reset" class="danger">Close this event</button>
+      </div>
+      <p id="resetNote" class="muted"></p>
+    </div>
+  </section>
+</main>
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
